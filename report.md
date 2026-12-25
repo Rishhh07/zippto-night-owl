@@ -1,21 +1,19 @@
 # Memo to the CFO: Zippto night delivery
-**Verdict:** nights lose money today (₹21.52 per order; day orders earn ₹97.17). Fix it; do not scale it as it is.
+**Decision:** do not scale nights as they are. End blanket free night delivery and trial fixes in Hyderabad and Gurugram.
 
-**Why**
-- Since 28 Sep, nights are 16.89% of orders, with a lower order value (₹475 vs ₹575).
-- Each night order also carries a ₹58 rider cost and a share of the ₹2,300 store-night cost.
-- Loss is concentrated in Hyderabad (−₹52.14) and Gurugram (−₹50.65). Mumbai (−₹9.41) and Bengaluru (−₹1.77) are near break-even.
-- Service is not the problem: night on-time is 80.31% vs 66.58% by day. Night refunds are higher (2.72% vs 1.81%).
+**Evidence**
+1. Night orders lose ₹21.52 each after store cost; every other hour band earns about ₹94 to ₹101.
+2. The loss is concentrated in Hyderabad (−₹52.14) and Gurugram (−₹50.65); Mumbai (−₹9.41) and Bengaluru (−₹1.77) are near break-even.
+3. Free delivery raised night orders 14.86% overall, but the weekly lift faded from 37% to 0% by the last week, and it cost ₹7.47 margin per user before store cost.
 
-**Growth's habit claim:** 85.72% of night customers ordered at night at least twice. That shows repeat use, not that nights add profit.
+**Actions:** close two night stores each in Hyderabad and Gurugram as a trial; keep Mumbai and Bengaluru; review weekly for 4 weeks.
 
-**Free delivery:** +14.86% night orders per user (0.747 vs 0.650), but ₹7.47 less margin per user before store cost.
+**Risks**
+- Closing stores may lose customers, including their day orders.
+- Only 8 weeks of night data; demand and the faded lift may change.
+- Refunds are not deducted from margin; deducting them gives night −₹24.36.
 
-Both effects are statistically significant (Welch t-test), and the two groups ordered similarly before launch. The simulator assumes no customers are lost, so its results are a best case.
-
-**Actions**
-1. End blanket free delivery at night.
-2. Trial closing the weakest night stores in Hyderabad and Gurugram, and track lost customers.
-3. Keep Bengaluru and Mumbai, and review margin per store-night every week for 4 weeks.
-
-**Assumption:** margin follows the cost sheet and does not deduct refunds. Deducting them gives night −₹24.36 and day ₹94.88.
+# AI judgment
+- **Where AI helped:** I started the cleaning in pandas. AI wrote the SQL, dashboard, experiment tests, forecast and memo draft.
+- **How it was checked:** my own pandas counts matched the AI's delivered orders (316,981), night share (16.89%) and order values (₹475.08, ₹575.30).
+- **Where AI was wrong:** its first version showed refunds as zero, because refund IDs end in -R and did not match the orders. This was fixed by removing -R before joining.
