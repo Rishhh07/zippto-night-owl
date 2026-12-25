@@ -14,6 +14,6 @@
 - Refunds are not deducted from margin; deducting them gives night −₹24.36.
 
 # AI judgment
-- **Where AI helped:** I started the cleaning in pandas. AI wrote the SQL, dashboard, experiment tests, forecast and memo draft.
+- **Where AI helped:** I did the early cleaning in pandas with AI help, then ran, debugged and deployed the project. AI wrote the SQL, dashboard, experiment tests, forecast and memo draft.
 - **How it was checked:** my own pandas counts matched the AI's delivered orders (316,981), night share (16.89%) and order values (₹475.08, ₹575.30).
 - **Where AI was wrong:** its first version showed refunds as zero, because refund IDs end in -R and did not match the orders. This was fixed by removing -R before joining.
