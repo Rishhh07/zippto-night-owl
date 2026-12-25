@@ -11,6 +11,8 @@
 
 **Free delivery:** +14.86% night orders per user (0.747 vs 0.650), but ₹7.47 less margin per user before store cost.
 
+Both effects are statistically significant (Welch t-test), and the two groups ordered similarly before launch. The simulator assumes no customers are lost, so its results are a best case.
+
 **Actions**
 1. End blanket free delivery at night.
 2. Trial closing the weakest night stores in Hyderabad and Gurugram, and track lost customers.
