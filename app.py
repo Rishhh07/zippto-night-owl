@@ -25,7 +25,7 @@ t1,t2,t3,t4 = st.tabs(["Drill-down","Trends","Free delivery test","Forecast"])
 with t1:
     level = st.radio("Break down by", ["city","store_id","band","grp"], horizontal=True)
     g = pd.DataFrame({k: kpis(x) for k,x in d.groupby(level)}).T.rename_axis(level).reset_index()
-    show(px.bar(g, x=level, y="margin/order (₹)", color="margin/order (₹)", color_continuous_scale="RdYlGn", color_continuous_midpoint=0))
+    show(px.bar(g, x=level, y="margin/order (₹)", color="margin/order (₹)", color_continuous_scale="RdYlGn", color_continuous_midpoint=0).update_xaxes(type='category'))
     st.dataframe(g.round(2), hide_index=True, width="stretch")
     city = st.selectbox("Drill into a city", sorted(d.city.unique()))
     c = d[d.city==city]
